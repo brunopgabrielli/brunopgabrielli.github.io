@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raquel & Bruno · 15.12.2026</title>
+<meta name="description" content="Convite para o casamento civil e brunch de Raquel & Bruno — 15 de dezembro de 2026, Belo Horizonte.">
+<meta property="og:title" content="Raquel & Bruno · Vamos nos casar!">
+<meta property="og:description" content="15 de dezembro de 2026 · Casamento civil e brunch · Belo Horizonte">
+<meta name="theme-color" content="#f7f1e5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --creme:#f7f1e5; --creme2:#efe4cd; --papel:#fbf8f1;
+  --azul:#1d4f7a; --azul2:#3f78a8; --azulclaro:#b7cfe3;
+  --oliva:#7b8a4e; --limao:#e8c84a; --terracota:#c47a5a;
+  --tinta:#2b3440; --suave:#5d6b78;
+  --script:'Pinyon Script', cursive;
+  --serif:'Cormorant Garamond', Georgia, serif;
+  --sans:'Jost', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--tinta);background:var(--creme);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.travado{overflow:hidden}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+
+/* ---------- fundo "pintura viva" ---------- */
+.aquarela{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aquarela span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;animation:deriva 26s ease-in-out infinite alternate}
+.aquarela span:nth-child(1){width:60vmax;height:60vmax;background:#cfe0ee;top:-20vmax;left:-20vmax}
+.aquarela span:nth-child(2){width:50vmax;height:50vmax;background:#f3e3bf;bottom:-15vmax;right:-15vmax;animation-delay:-8s}
+.aquarela span:nth-child(3){width:35vmax;height:35vmax;background:#dfe8f1;top:40%;left:55%;animation-delay:-15s;opacity:.35}
+@keyframes deriva{0%{transform:translate(0,0) scale(1)}100%{transform:translate(6vmax,4vmax) scale(1.12)}}
+
+/* ---------- envelope ---------- */
+#envelope{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle at 50% 40%,#fbf6ea,#ecdfc3);transition:opacity .9s ease, visibility .9s}
+#envelope.some{opacity:0;visibility:hidden}
+.env{position:relative;width:min(82vw,360px);aspect-ratio:1.45;perspective:900px}
+.env-corpo{position:absolute;inset:0;background:linear-gradient(160deg,#f4ead6,#e6d6b6);border-radius:6px;box-shadow:0 18px 40px rgba(60,45,20,.18)}
+.env-corpo::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.06) 50%,transparent 50.4%)}
+.env-carta{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:var(--papel);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.3,.7,.2,1) .35s;z-index:1}
+.env-carta b{font-family:var(--script);font-weight:400;font-size:clamp(28px,8vw,40px);color:var(--azul)}
+.env-frente{position:absolute;inset:0;z-index:2;clip-path:polygon(0 35%,50% 72%,100% 35%,100% 100%,0 100%);background:linear-gradient(160deg,#efe2c8,#e2d0ad);border-radius:6px}
+.env-aba{position:absolute;left:0;right:0;top:0;height:72%;z-index:3;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#eadbbd,#dcc7a0);transition:transform .8s ease;backface-visibility:hidden}
+.selo{position:absolute;z-index:4;left:50%;top:72%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#4b84b5,var(--azul) 60%,#143a5c);color:#f4ead6;font-family:var(--script);font-size:26px;box-shadow:0 4px 12px rgba(20,58,92,.45),inset 0 0 0 4px rgba(255,255,255,.12);transition:transform .4s, opacity .4s;animation:pulsa 2.4s ease-in-out infinite}
+@keyframes pulsa{50%{box-shadow:0 4px 12px rgba(20,58,92,.45),0 0 0 10px rgba(63,120,168,.15),inset 0 0 0 4px rgba(255,255,255,.12)}}
+.env-dica{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--suave);letter-spacing:.02em}
+#envelope.aberto .env-aba{transform:rotateX(180deg)}
+#envelope.aberto .selo{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+#envelope.aberto .env-carta{transform:translateY(-38%)}
+.env-carta b{opacity:0;transition:opacity .6s .5s}
+#envelope.aberto .env-carta b{opacity:1}
+
+/* ---------- flores ---------- */
+.buque{position:absolute;pointer-events:none}
+.balanca{transform-box:fill-box;transform-origin:50% 100%;animation:balanca 6s ease-in-out infinite alternate}
+.balanca.b2{animation-duration:7.5s;animation-delay:-2s}
+.balanca.b3{animation-duration:5.5s;animation-delay:-4s}
+@keyframes balanca{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+.petala{position:absolute;top:-20px;width:12px;height:16px;border-radius:60% 0 60% 0;background:linear-gradient(135deg,#9fc0dc,#5d8fbb);opacity:.7;animation:cai linear infinite;pointer-events:none}
+@keyframes cai{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(60px,105vh) rotate(540deg)}}
+
+/* ---------- layout ---------- */
+.view{display:none}
+.view.ativa{display:block}
+section{position:relative;padding:72px 22px;max-width:640px;margin:0 auto;text-align:center}
+.titulo{font-family:var(--serif);font-weight:500;font-size:13px;letter-spacing:.38em;text-transform:uppercase;color:var(--azul2);margin-bottom:14px}
+h2{font-family:var(--script);font-weight:400;font-size:clamp(44px,12vw,58px);color:var(--azul);line-height:1.1;margin-bottom:18px}
+p.texto{font-size:16px;color:var(--suave);max-width:460px;margin:0 auto}
+.azulejo{height:22px;max-width:640px;margin:0 auto;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23f7f1e5'/%3E%3Cpath d='M20 4C24 12 28 16 36 20C28 24 24 28 20 36C16 28 12 24 4 20C12 16 16 12 20 4Z' fill='none' stroke='%231d4f7a' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='3.5' fill='%231d4f7a'/%3E%3Cpath d='M0 0L7 0L0 7ZM40 0L33 0L40 7ZM0 40L7 40L0 33ZM40 40L33 40L40 33Z' fill='%233f78a8'/%3E%3C/svg%3E") repeat-x center/22px 22px;-webkit-mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:110px;padding-bottom:120px;max-width:none;overflow:hidden}
+.hero .pre{font-family:var(--serif);font-size:14px;letter-spacing:.42em;text-transform:uppercase;color:var(--azul2)}
+.hero h1{font-family:var(--script);font-weight:400;color:var(--azul);font-size:clamp(64px,19vw,112px);line-height:1;margin:18px 0 6px}
+.hero h1 .e{display:block;font-size:.45em;color:var(--terracota);margin:-.1em 0 -.05em}
+.hero .data{font-family:var(--serif);font-size:clamp(26px,7vw,34px);letter-spacing:.18em;color:var(--tinta);margin-top:10px}
+.hero .frase{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--suave);max-width:380px;margin:22px auto 0}
+.hero .nomes{font-size:13px;letter-spacing:.08em;color:var(--suave);margin-top:18px}
+.rolar{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--azul2);text-decoration:none;animation:flutua 2.2s ease-in-out infinite}
+@keyframes flutua{50%{transform:translate(-50%,6px)}}
+
+/* contagem */
+.contagem{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.contagem div{background:rgba(255,255,255,.55);border:1px solid rgba(29,79,122,.15);border-radius:14px;padding:14px 6px;width:76px}
+.contagem b{display:block;font-family:var(--serif);font-weight:500;font-size:34px;color:var(--azul);line-height:1}
+.contagem small{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--suave)}
+
+/* cartões de evento */
+.cartao{position:relative;background:rgba(251,248,241,.85);border:1px solid rgba(29,79,122,.14);border-radius:22px;padding:36px 24px 30px;margin-top:22px;box-shadow:0 10px 30px rgba(29,79,122,.06)}
+.cartao .ic{width:52px;height:52px;margin:0 auto 10px}
+.cartao h3{font-family:var(--serif);font-weight:500;font-size:28px;color:var(--azul);line-height:1.2}
+.cartao .quando{font-family:var(--serif);font-size:20px;margin:10px 0 4px}
+.cartao .hora{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota)}
+.cartao .local{font-weight:500;margin-top:16px}
+.cartao .end{font-size:14px;color:var(--suave)}
+.botoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.bt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--azul);background:transparent;color:var(--azul);padding:11px 18px;border-radius:999px;font-size:14px;letter-spacing:.04em;text-decoration:none;transition:background .25s,color .25s}
+.bt:hover,.bt:focus-visible{background:var(--azul);color:var(--creme)}
+.bt.cheio{background:var(--azul);color:var(--creme)}
+.bt.cheio:hover{background:#163d5f}
+.bt svg{width:16px;height:16px}
+.agenda-op{display:none;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.agenda-op.mostra{display:flex}
+.agenda-op .bt{font-size:13px;padding:8px 14px}
+
+/* traje */
+.traje{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.traje span{font-family:var(--serif);font-size:24px;color:var(--tinta)}
+.traje i{color:var(--terracota);font-style:normal}
+
+/* RSVP */
+form{text-align:left;margin-top:26px}
+label.campo{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--azul2);margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--tinta);background:rgba(255,255,255,.75);border:1px solid rgba(29,79,122,.25);border-radius:12px;padding:13px 14px;outline:none;transition:border .2s}
+input[type=text]:focus,textarea:focus{border-color:var(--azul2)}
+textarea{min-height:84px;resize:vertical}
+.grupo{margin-bottom:20px}
+.pergunta{font-family:var(--serif);font-size:20px;color:var(--tinta);margin-bottom:8px}
+.pergunta small{display:block;font-family:var(--sans);font-size:13px;color:var(--suave)}
+.pilulas{display:flex;gap:10px}
+.pilulas label{flex:1}
+.pilulas input{position:absolute;opacity:0;pointer-events:none}
+.pilulas span{display:block;text-align:center;padding:11px 8px;border-radius:12px;border:1px solid rgba(29,79,122,.25);background:rgba(255,255,255,.6);font-size:15px;transition:all .2s}
+.pilulas input:checked+span{background:var(--azul);border-color:var(--azul);color:var(--creme)}
+.pilulas input:focus-visible+span{outline:2px solid var(--azul2);outline-offset:2px}
+.aviso{font-size:14px;color:var(--suave);text-align:center;margin-top:14px}
+.erro{color:#a5432a;font-size:14px;text-align:center;margin-top:10px;min-height:1em}
+form .bt.cheio{width:100%;justify-content:center;padding:15px;font-size:16px}
+.encerrado{display:none;font-family:var(--serif);font-size:20px;color:var(--suave);margin-top:18px}
+
+/* presentes teaser */
+.teaser{display:block;text-decoration:none}
+
+footer{text-align:center;padding:40px 20px 60px}
+footer b{font-family:var(--script);font-weight:400;font-size:42px;color:var(--azul)}
+footer p{font-size:13px;letter-spacing:.2em;color:var(--suave)}
+
+/* ---------- página de presentes ---------- */
+.topo-p{padding-top:56px;padding-bottom:10px}
+.voltar{position:fixed;top:14px;left:14px;z-index:10;background:rgba(251,248,241,.9);backdrop-filter:blur(6px);border:1px solid rgba(29,79,122,.2);border-radius:999px;padding:8px 14px;font-size:14px;text-decoration:none;color:var(--azul)}
+.pix-box{background:var(--papel);border:1px dashed var(--azul2);border-radius:18px;padding:22px;margin-top:22px}
+.pix-box .chave{font-family:var(--serif);font-size:22px;color:var(--azul);word-break:break-all;margin:6px 0 14px}
+.config-alerta{display:none;background:#fff3d6;border:1px solid #e8c84a;border-radius:12px;padding:12px;font-size:14px;margin-top:16px}
+.lista{display:grid;gap:14px;margin-top:26px;text-align:left}
+.item{display:flex;gap:14px;align-items:center;background:rgba(251,248,241,.9);border:1px solid rgba(29,79,122,.14);border-radius:18px;padding:16px}
+.item .emoji{font-size:30px;width:52px;height:52px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--creme2);border-radius:14px}
+.item .info{flex:1;min-width:0}
+.item h4{font-family:var(--serif);font-weight:600;font-size:19px;line-height:1.2;color:var(--tinta)}
+.item .qtd{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-top:3px}
+.item .preco{font-family:var(--serif);font-size:20px;color:var(--azul);font-weight:600;margin-top:2px}
+.item .bt{padding:9px 14px;font-size:13px;flex:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(20,35,50,.45)}
+.modal.abre{display:flex}
+.folha{width:100%;max-width:520px;background:var(--papel);border-radius:24px 24px 0 0;padding:28px 22px calc(28px + env(safe-area-inset-bottom));animation:sobe .35s ease;max-height:92svh;overflow:auto}
+@keyframes sobe{from{transform:translateY(100%)}}
+.folha h3{font-family:var(--serif);font-weight:500;font-size:26px;color:var(--azul);line-height:1.2}
+.folha .valor{font-family:var(--serif);font-size:34px;color:var(--terracota);margin:6px 0 14px}
+.folha textarea{font-size:12px;min-height:96px;font-family:ui-monospace,monospace}
+.folha ol{font-size:14px;color:var(--suave);padding-left:20px;margin:14px 0}
+.folha .livre{display:none;margin-bottom:14px}
+.folha .botoes{margin-top:14px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;z-index:70;background:var(--azul);color:var(--creme);padding:12px 20px;border-radius:999px;font-size:14px;transition:all .3s;pointer-events:none}
+.toast.mostra{transform:translate(-50%,0);opacity:1}
+
+/* revelar ao rolar */
+.revela{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.revela.visivel{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .revela{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="travado">
+
+<!-- Definições dos desenhos (flores azuis, ramos de oliveira, limões) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="aquarelado" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7"/>
+      <feGaussianBlur stdDeviation="0.6"/>
+    </filter>
+    <radialGradient id="gPetala" cx="50%" cy="85%" r="80%">
+      <stop offset="0" stop-color="#1d4f7a"/>
+      <stop offset=".55" stop-color="#4f86b8"/>
+      <stop offset="1" stop-color="#bcd4e8"/>
+    </radialGradient>
+    <radialGradient id="gPetala2" cx="50%" cy="85%" r="80%">
+      <stop offset="0" stop-color="#c47a5a"/>
+      <stop offset=".6" stop-color="#e3a88a"/>
+      <stop offset="1" stop-color="#f6dccb"/>
+    </radialGradient>
+    <symbol id="flor" viewBox="-50 -50 100 100">
+      <g filter="url(#aquarelado)" opacity=".92">
+        <ellipse cx="0" cy="-22" rx="14" ry="22" fill="url(#gPetala)"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="22" fill="url(#gPetala)" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="22" fill="url(#gPetala)" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="22" fill="url(#gPetala)" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-22" rx="14" ry="22" fill="url(#gPetala)" transform="rotate(288)"/>
+        <circle r="8" fill="#e8c84a"/><circle r="3.5" fill="#b8902a"/>
+      </g>
+    </symbol>
+    <symbol id="flor2" viewBox="-50 -50 100 100">
+      <g filter="url(#aquarelado)" opacity=".9">
+        <ellipse cx="0" cy="-20" rx="12" ry="20" fill="url(#gPetala2)"/>
+        <ellipse cx="0" cy="-20" rx="12" ry="20" fill="url(#gPetala2)" transform="rotate(60)"/>
+        <ellipse cx="0" cy="-20" rx="12" ry="20" fill="url(#gPetala2)" transform="rotate(120)"/>
+        <ellipse cx="0" cy="-20" rx="12" ry="20" fill="url(#gPetala2)" transform="rotate(180)"/>
+        <ellipse cx="0" cy="-20" rx="12" ry="20" fill="url(#gPetala2)" transform="rotate(240)"/>
+        <ellipse cx="0" cy="-20" rx="12" ry="20" fill="url(#gPetala2)" transform="rotate(300)"/>
+        <circle r="7" fill="#f7f1e5"/><circle r="3" fill="#c47a5a"/>
+      </g>
+    </symbol>
+    <symbol id="ramo" viewBox="0 0 140 60">
+      <g filter="url(#aquarelado)">
+        <path d="M4 52 Q70 30 136 8" stroke="#6f7d45" stroke-width="2.2" fill="none"/>
+        <g fill="#8a9a5b" opacity=".9">
+          <ellipse cx="22" cy="40" rx="11" ry="4" transform="rotate(-50 22 40)"/>
+          <ellipse cx="30" cy="50" rx="11" ry="4" transform="rotate(20 30 50)"/>
+          <ellipse cx="50" cy="31" rx="12" ry="4.2" transform="rotate(-55 50 31)"/>
+          <ellipse cx="60" cy="42" rx="12" ry="4.2" transform="rotate(15 60 42)"/>
+          <ellipse cx="80" cy="22" rx="12" ry="4.2" transform="rotate(-60 80 22)"/>
+          <ellipse cx="90" cy="32" rx="12" ry="4.2" transform="rotate(10 90 32)"/>
+          <ellipse cx="110" cy="12" rx="11" ry="4" transform="rotate(-60 110 12)"/>
+          <ellipse cx="120" cy="22" rx="11" ry="4" transform="rotate(5 120 22)"/>
+        </g>
+        <circle cx="70" cy="36" r="4" fill="#3b4a2a" opacity=".75"/>
+        <circle cx="102" cy="24" r="3.6" fill="#3b4a2a" opacity=".75"/>
+      </g>
+    </symbol>
+    <symbol id="limao" viewBox="-34 -26 68 52">
+      <g filter="url(#aquarelado)">
+        <ellipse cx="0" cy="4" rx="22" ry="16" fill="#ecd257"/>
+        <ellipse cx="-22" cy="4" rx="4" ry="3" fill="#dcbc3a"/>
+        <ellipse cx="22" cy="4" rx="4" ry="3" fill="#dcbc3a"/>
+        <ellipse cx="-6" cy="-1" rx="9" ry="4" fill="#f6e48c" opacity=".8"/>
+        <ellipse cx="8" cy="-16" rx="12" ry="5" fill="#7b8a4e" transform="rotate(-25 8 -16)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="aquarela" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<!-- ENVELOPE -->
+<div id="envelope" role="dialog" aria-label="Abrir convite">
+  <div class="env">
+    <div class="env-corpo"></div>
+    <div class="env-carta"><b>Raquel &amp; Bruno</b></div>
+    <div class="env-frente"></div>
+    <div class="env-aba"></div>
+    <button class="selo" id="abrir" aria-label="Abrir o convite">R&amp;B</button>
+  </div>
+  <p class="env-dica">Toque no selo para abrir</p>
+</div>
+
+<!-- ================= CONVITE ================= -->
+<main id="view-convite" class="view">
+
+  <section class="hero" id="inicio">
+    <svg class="buque" style="top:-10px;left:-30px;width:min(58vw,300px)" viewBox="0 0 300 260" aria-hidden="true">
+      <g class="balanca"><use href="#ramo" x="0" y="20" width="230" height="100" transform="rotate(25 100 70)"/></g>
+      <g class="balanca b2"><use href="#flor" x="30" y="10" width="110" height="110"/></g>
+      <g class="balanca b3"><use href="#flor2" x="120" y="0" width="70" height="70"/></g>
+      <g class="balanca"><use href="#limao" x="10" y="120" width="80" height="62"/></g>
+      <g class="balanca b2"><use href="#flor" x="110" y="80" width="60" height="60"/></g>
+    </svg>
+    <svg class="buque" style="top:-10px;right:-30px;width:min(58vw,300px);transform:scaleX(-1)" viewBox="0 0 300 260" aria-hidden="true">
+      <g class="balanca b2"><use href="#ramo" x="0" y="20" width="230" height="100" transform="rotate(25 100 70)"/></g>
+      <g class="balanca"><use href="#flor" x="40" y="20" width="95" height="95"/></g>
+      <g class="balanca b3"><use href="#flor" x="135" y="-5" width="60" height="60"/></g>
+      <g class="balanca b2"><use href="#flor2" x="20" y="120" width="62" height="62"/></g>
+    </svg>
+    <svg class="buque" style="bottom:30px;left:50%;transform:translateX(-50%);width:min(90vw,440px)" viewBox="0 0 440 120" aria-hidden="true">
+      <g class="balanca"><use href="#ramo" x="0" y="40" width="200" height="86"/></g>
+      <g class="balanca b2"><use href="#ramo" x="240" y="40" width="200" height="86" transform="scale(-1 1) translate(-680 0)"/></g>
+      <g class="balanca b3"><use href="#flor" x="180" y="20" width="80" height="80"/></g>
+      <g class="balanca"><use href="#flor2" x="140" y="50" width="50" height="50"/></g>
+      <g class="balanca b2"><use href="#flor2" x="250" y="50" width="50" height="50"/></g>
+    </svg>
+
+    <p class="pre">Vamos nos casar</p>
+    <h1>Raquel<span class="e">&amp;</span>Bruno</h1>
+    <p class="data">15 · 12 · 2026</p>
+    <!-- ✏️ Troque a frase abaixo pela de vocês -->
+    <p class="frase" id="frase">“De tudo o que vivemos até aqui, escolhemos seguir juntos.”</p>
+    <p class="nomes">Raquel Pinheiro Gabrielli<br>&amp;<br>Bruno Pinheiro Gabrielli</p>
+    <a class="rolar" href="#contagem">role ↓</a>
+  </section>
+
+  <div class="azulejo" aria-hidden="true"></div>
+
+  <section id="contagem" class="revela">
+    <p class="titulo">Contagem regressiva</p>
+    <h2>Falta pouco</h2>
+    <div class="contagem" aria-live="polite">
+      <div><b id="cd-d">--</b><small>dias</small></div>
+      <div><b id="cd-h">--</b><small>horas</small></div>
+      <div><b id="cd-m">--</b><small>min</small></div>
+      <div><b id="cd-s">--</b><small>seg</small></div>
+    </div>
+  </section>
+
+  <section id="eventos" class="revela">
+    <p class="titulo">A celebração</p>
+    <h2>Onde &amp; quando</h2>
+    <p class="texto">Queremos você pertinho da gente neste dia tão especial.</p>
+
+    <div class="cartao revela" id="ev-civil">
+      <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><circle cx="20" cy="30" r="12" fill="none" stroke="#1d4f7a" stroke-width="2.4"/><circle cx="32" cy="30" r="12" fill="none" stroke="#c47a5a" stroke-width="2.4"/><path d="M26 6l3 6h-6z" fill="#e8c84a"/></svg>
+      <h3>Casamento Civil</h3>
+      <p class="quando">Terça-feira, 15 de dezembro de 2026</p>
+      <p class="hora" data-hora="civil">14h30</p>
+      <p class="local">Cartório de Notas e Registro Civil Venda Nova</p>
+      <p class="end">Av. Vilarinho, 2851 · Venda Nova<br>Belo Horizonte – MG · 31615-250</p>
+      <div class="botoes">
+        <a class="bt" data-mapa="civil" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Ver no mapa</a>
+        <button class="bt" data-agenda="civil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Salvar na agenda</button>
+      </div>
+      <div class="agenda-op" id="op-civil">
+        <a class="bt" data-google="civil" target="_blank" rel="noopener">Google Agenda</a>
+        <button class="bt" data-ics="civil">iPhone / Outlook</button>
+      </div>
+    </div>
+
+    <div class="cartao revela" id="ev-brunch">
+      <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><path d="M12 22h22v8a11 11 0 0 1-22 0z" fill="none" stroke="#1d4f7a" stroke-width="2.4"/><path d="M34 24h4a5 5 0 0 1 0 10h-5" fill="none" stroke="#1d4f7a" stroke-width="2.4"/><path d="M18 8c-2 3 2 5 0 8M24 6c-2 3 2 5 0 8M30 8c-2 3 2 5 0 8" stroke="#c47a5a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 44h30" stroke="#7b8a4e" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <h3>Recepção · Brunch</h3>
+      <p class="quando">Terça-feira, 15 de dezembro de 2026</p>
+      <p class="hora" data-hora="brunch">Logo após a cerimônia</p>
+      <p class="local">Bosque Espaço Eventos</p>
+      <p class="end">Av. Guarapari, 185 · Santa Amélia<br>Belo Horizonte – MG</p>
+      <div class="botoes">
+        <a class="bt" data-mapa="brunch" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Ver no mapa</a>
+        <button class="bt" data-agenda="brunch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Salvar na agenda</button>
+      </div>
+      <div class="agenda-op" id="op-brunch">
+        <a class="bt" data-google="brunch" target="_blank" rel="noopener">Google Agenda</a>
+        <button class="bt" data-ics="brunch">iPhone / Outlook</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="azulejo" aria-hidden="true"></div>
+
+  <section id="traje" class="revela">
+    <p class="titulo">Dress code</p>
+    <h2>Traje</h2>
+    <div class="traje"><span>Esporte fino</span><i>·</i><span>Social</span></div>
+    <p class="texto" style="margin-top:12px">Tons claros, azuis e cremes combinam com a gente. 💙</p>
+  </section>
+
+  <section id="rsvp" class="revela">
+    <p class="titulo">Confirmação de presença</p>
+    <h2>Você vem?</h2>
+    <p class="texto">Por favor, confirme até <b>11 de dezembro de 2026</b>, separadamente para o civil e para o brunch.</p>
+
+    <form id="form-rsvp" novalidate>
+      <div class="grupo">
+        <label class="campo" for="nome">Seu nome completo</label>
+        <input type="text" id="nome" name="nome" autocomplete="name" required>
+      </div>
+      <div class="grupo">
+        <p class="pergunta">Casamento Civil<small>15/12 · 14h30 · Cartório Venda Nova</small></p>
+        <div class="pilulas">
+          <label><input type="radio" name="civil" value="Vou"><span>Vou 🥂</span></label>
+          <label><input type="radio" name="civil" value="Não vou"><span>Não poderei</span></label>
+        </div>
+      </div>
+      <div class="grupo">
+        <p class="pergunta">Recepção · Brunch<small>15/12 · Bosque Espaço Eventos</small></p>
+        <div class="pilulas">
+          <label><input type="radio" name="brunch" value="Vou"><span>Vou 🥐</span></label>
+          <label><input type="radio" name="brunch" value="Não vou"><span>Não poderei</span></label>
+        </div>
+      </div>
+      <div class="grupo">
+        <label class="campo" for="recado">Recado para os noivos (opcional)</label>
+        <textarea id="recado" name="recado"></textarea>
+      </div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="bt cheio" type="submit">Enviar confirmação pelo WhatsApp</button>
+      <p class="aviso">Este convite é pessoal e intransferível. 💌</p>
+    </form>
+    <p class="encerrado" id="encerrado">O prazo de confirmação terminou. Qualquer coisa, fale direto com a gente! 💙</p>
+  </section>
+
+  <div class="azulejo" aria-hidden="true"></div>
+
+  <section id="presentes-teaser" class="revela">
+    <p class="titulo">Presentes</p>
+    <h2>Lista de presentes</h2>
+    <p class="texto">Sua presença é o nosso maior presente. Mas, se quiser nos mimar, preparamos uma lista… diferente. 😄</p>
+    <div class="botoes"><a class="bt cheio" href="#presentes">Ver a lista de presentes</a></div>
+  </section>
+
+  <footer>
+    <b>R &amp; B</b>
+    <p>15 · 12 · 2026 · BELO HORIZONTE</p>
+  </footer>
+</main>
+
+<!-- ================= PRESENTES ================= -->
+<main id="view-presentes" class="view">
+  <a class="voltar" href="#inicio">← Convite</a>
+  <section class="topo-p">
+    <svg style="width:180px;height:80px" viewBox="0 0 180 80" aria-hidden="true">
+      <g class="balanca"><use href="#ramo" x="0" y="20" width="90" height="40"/></g>
+      <g class="balanca b2"><use href="#ramo" x="90" y="20" width="90" height="40" transform="scale(-1 1) translate(-270 0)"/></g>
+      <g class="balanca b3"><use href="#flor" x="62" y="4" width="56" height="56"/></g>
+    </svg>
+    <p class="titulo">Lista de presentes</p>
+    <h2>Mimos &amp; vouchers</h2>
+    <p class="texto">Escolha um “voucher” (ou mais 😅), toque em <b>Presentear</b> e pague pelo Pix com o código já com o valor certo. Prometemos honrar cada um deles… dentro do possível.</p>
+
+    <div class="pix-box">
+      <p class="titulo" style="margin:0">Chave Pix</p>
+      <p class="chave" id="pix-chave">—</p>
+      <button class="bt" id="copiar-chave">Copiar chave Pix</button>
+      <p class="config-alerta" id="config-alerta">⚠️ Configure a chave Pix no início do código (CONFIG.pix) antes de publicar.</p>
+    </div>
+
+    <div class="lista" id="lista"></div>
+  </section>
+  <footer><b>Obrigado!</b><p>RAQUEL &amp; BRUNO</p></footer>
+</main>
+
+<!-- Modal Pix -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="folha" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
+    <h3 id="m-titulo">Presente</h3>
+    <p class="valor" id="m-valor">R$ 0,00</p>
+    <div class="livre" id="m-livre">
+      <label class="campo" for="m-input">Valor (R$)</label>
+      <input type="text" id="m-input" inputmode="decimal" placeholder="Ex.: 150,00">
+    </div>
+    <label class="campo" for="m-codigo">Pix copia e cola</label>
+    <textarea id="m-codigo" readonly></textarea>
+    <ol>
+      <li>Toque em <b>Copiar código</b>.</li>
+      <li>No app do seu banco, abra <b>Pix › Pix Copia e Cola</b>.</li>
+      <li>Cole, confira o valor e confirme. 💙</li>
+    </ol>
+    <div class="botoes">
+      <button class="bt cheio" id="m-copiar">Copiar código</button>
+      <button class="bt" id="m-fechar">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — edite aqui
+   ===================================================================== */
+const CONFIG = {
+  // WhatsApp que recebe as confirmações (DDI+DDD+número, só dígitos). Ex.: "5531999998888"
+  // Se ficar vazio, o convidado escolhe para quem enviar.
+  whatsapp: "",
+
+  prazoRSVP: "2026-12-11T23:59:59-03:00",
+
+  eventos: {
+    civil: {
+      titulo: "Casamento Civil · Raquel & Bruno",
+      inicio: "2026-12-15T14:30:00-03:00",
+      fim:    "2026-12-15T15:30:00-03:00",
+      local:  "Cartório de Notas e Registro Civil Venda Nova, Av. Vilarinho, 2851 - Venda Nova, Belo Horizonte - MG, 31615-250",
+      detalhes: "Casamento civil de Raquel & Bruno. Traje: esporte fino / social."
+    },
+    brunch: {
+      titulo: "Brunch · Raquel & Bruno",
+      // ⚠️ Horário provisório — ajuste quando tiver o horário certo
+      // e, se quiser mostrar o horário no convite, preencha horaTexto (ex.: "16h00").
+      inicio: "2026-12-15T16:00:00-03:00",
+      fim:    "2026-12-15T20:00:00-03:00",
+      horaTexto: "",
+      local:  "Bosque Espaço Eventos, Av. Guarapari, 185 - Santa Amélia, Belo Horizonte - MG",
+      detalhes: "Recepção (brunch) do casamento de Raquel & Bruno. Traje: esporte fino / social."
+    }
+  },
+
+  pix: {
+    chave:  "SUA-CHAVE-PIX",        // e-mail, CPF, celular (+5531...) ou chave aleatória
+    nome:   "RAQUEL E BRUNO",       // nome do recebedor (até 25 letras, sem acento)
+    cidade: "BELO HORIZONTE"        // até 15 letras
+  },
+
+  // Lista de "compras" — edite à vontade (valor em reais; vouchers = quantidade disponível)
+  presentes: [
+    { emoji:"🗣️", nome:"Dar 01 palpite na vida do casal",                    vouchers:3,  valor:250 },
+    { emoji:"🏠", nome:"Visita mensal do casal à sua casa",                  vouchers:4,  valor:100 },
+    { emoji:"💈", nome:"Raspar o cabelo do noivo",                           vouchers:1,  valor:400 },
+    { emoji:"📺", nome:"Escolher a próxima série que o casal vai maratonar", vouchers:5,  valor:80  },
+    { emoji:"☝️", nome:"Direito a um “eu avisei” sem réplica",               vouchers:2,  valor:120 },
+    { emoji:"💼", nome:"Um jantar inteiro sem o noivo falar de trabalho",    vouchers:1,  valor:300 },
+    { emoji:"🍖", nome:"Lugar VIP no próximo churrasco do casal",            vouchers:10, valor:150 },
+    { emoji:"🌊", nome:"Cota de lua de mel (um jantar a dois)",              vouchers:6,  valor:200 },
+    { emoji:"💙", nome:"Valor livre — do jeitinho que o coração mandar",    vouchers:null, valor:null }
+  ]
+};
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("mostra");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("mostra"),2200)}
+async function copiar(txt){
+  try{await navigator.clipboard.writeText(txt)}catch(e){
+    const a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();
+  }
+  toast("Copiado! ✨");
+}
+
+/* ---------- envelope ---------- */
+function fecharEnvelope(imediato){
+  const env=$("#envelope");
+  if(imediato){env.classList.add("some");document.body.classList.remove("travado");return}
+  env.classList.add("aberto");
+  setTimeout(()=>{env.classList.add("some");document.body.classList.remove("travado")},1500);
+}
+$("#abrir").addEventListener("click",()=>fecharEnvelope(false));
+
+/* ---------- rotas (convite / presentes) ---------- */
+function rota(){
+  const presentes = location.hash==="#presentes";
+  $("#view-convite").classList.toggle("ativa",!presentes);
+  $("#view-presentes").classList.toggle("ativa",presentes);
+  if(presentes){fecharEnvelope(true);window.scrollTo(0,0)}
+}
+window.addEventListener("hashchange",rota);
+rota();
+
+/* ---------- contagem ---------- */
+const alvo=new Date(CONFIG.eventos.civil.inicio).getTime();
+function tick(){
+  let d=Math.max(0,alvo-Date.now());
+  const dd=Math.floor(d/864e5);d-=dd*864e5;
+  const hh=Math.floor(d/36e5);d-=hh*36e5;
+  const mm=Math.floor(d/6e4);d-=mm*6e4;
+  const ss=Math.floor(d/1e3);
+  $("#cd-d").textContent=dd;$("#cd-h").textContent=String(hh).padStart(2,"0");
+  $("#cd-m").textContent=String(mm).padStart(2,"0");$("#cd-s").textContent=String(ss).padStart(2,"0");
+}
+tick();setInterval(tick,1000);
+
+/* ---------- mapas e agenda ---------- */
+const utc = iso => new Date(iso).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+if(CONFIG.eventos.brunch.horaTexto) $('[data-hora="brunch"]').textContent=CONFIG.eventos.brunch.horaTexto;
+
+for(const [id,ev] of Object.entries(CONFIG.eventos)){
+  $(`[data-mapa="${id}"]`).href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(ev.local);
+  $(`[data-google="${id}"]`).href="https://calendar.google.com/calendar/render?action=TEMPLATE"
+    +"&text="+encodeURIComponent(ev.titulo)
+    +"&dates="+utc(ev.inicio)+"/"+utc(ev.fim)
+    +"&details="+encodeURIComponent(ev.detalhes)
+    +"&location="+encodeURIComponent(ev.local)
+    +"&ctz=America/Sao_Paulo";
+  $(`[data-agenda="${id}"]`).addEventListener("click",()=>$("#op-"+id).classList.toggle("mostra"));
+  $(`[data-ics="${id}"]`).addEventListener("click",()=>{
+    const esc=s=>s.replace(/([,;\\])/g,"\\$1");
+    const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Raquel e Bruno//Convite//PT","BEGIN:VEVENT",
+      "UID:"+id+"-raquel-bruno-20261215@convite","DTSTAMP:"+utc(new Date().toISOString()),
+      "DTSTART:"+utc(ev.inicio),"DTEND:"+utc(ev.fim),
+      "SUMMARY:"+esc(ev.titulo),"LOCATION:"+esc(ev.local),"DESCRIPTION:"+esc(ev.detalhes),
+      "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Lembrete","END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+    a.download=(id==="civil"?"casamento-civil":"brunch")+"-raquel-bruno.ics";
+    document.body.appendChild(a);a.click();a.remove();
+  });
+}
+
+/* ---------- RSVP ---------- */
+if(Date.now()>new Date(CONFIG.prazoRSVP).getTime()){
+  $("#form-rsvp").style.display="none";$("#encerrado").style.display="block";
+}
+$("#form-rsvp").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=e.target, nome=f.nome.value.trim(), civil=f.civil.value, brunch=f.brunch.value, recado=f.recado.value.trim();
+  const erro=$("#erro");
+  if(!nome){erro.textContent="Por favor, escreva seu nome.";f.nome.focus();return}
+  if(!civil||!brunch){erro.textContent="Responda para o civil e para o brunch, por favor.";return}
+  erro.textContent="";
+  let msg=`Olá, Raquel e Bruno! 💙\n*Confirmação de presença*\n\nNome: ${nome}\nCasamento civil (15/12 · 14h30): *${civil}*\nBrunch (15/12): *${brunch}*`;
+  if(recado) msg+=`\n\nRecado: ${recado}`;
+  const num=CONFIG.whatsapp.replace(/\D/g,"");
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`,"_blank");
+});
+
+/* ---------- Pix (BR Code "copia e cola" com valor) ---------- */
+const semAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+const emv = (id,v) => id+String(v.length).padStart(2,"0")+v;
+function crc16(str){
+  let crc=0xFFFF;
+  for(let i=0;i<str.length;i++){
+    crc^=str.charCodeAt(i)<<8;
+    for(let j=0;j<8;j++){crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}
+  }
+  return crc.toString(16).toUpperCase().padStart(4,"0");
+}
+function brcode(valor){
+  const p=CONFIG.pix;
+  let s=emv("00","01")
+    +emv("26",emv("00","br.gov.bcb.pix")+emv("01",p.chave.trim()))
+    +emv("52","0000")+emv("53","986")
+    +(valor?emv("54",valor.toFixed(2)):"")
+    +emv("58","BR")
+    +emv("59",semAcento(p.nome).slice(0,25))
+    +emv("60",semAcento(p.cidade).slice(0,15))
+    +emv("62",emv("05","***"))
+    +"6304";
+  return s+crc16(s);
+}
+
+const pixPendente = CONFIG.pix.chave==="SUA-CHAVE-PIX";
+$("#pix-chave").textContent=CONFIG.pix.chave;
+if(pixPendente) $("#config-alerta").style.display="block";
+$("#copiar-chave").addEventListener("click",()=>copiar(CONFIG.pix.chave));
+
+const lista=$("#lista");
+CONFIG.presentes.forEach((p,i)=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML=`<div class="emoji">${p.emoji}</div>
+    <div class="info"><h4></h4>
+      <p class="qtd">${p.vouchers?String(p.vouchers).padStart(2,"0")+(p.vouchers>1?" vouchers":" voucher"):"Valor a sua escolha"}</p>
+      ${p.valor?`<p class="preco">${brl(p.valor)}</p>`:""}</div>
+    <button class="bt">Presentear</button>`;
+  el.querySelector("h4").textContent=p.nome;
+  el.querySelector("button").addEventListener("click",()=>abrirModal(p));
+  lista.appendChild(el);
+});
+
+function atualizaCodigo(v){$("#m-codigo").value = v===0 ? "" : brcode(v)}
+function abrirModal(p){
+  $("#m-titulo").textContent=p.nome;
+  const livre=!p.valor;
+  $("#m-livre").style.display=livre?"block":"none";
+  $("#m-valor").style.display=livre?"none":"block";
+  if(livre){$("#m-input").value="";atualizaCodigo(null)}
+  else{$("#m-valor").textContent=brl(p.valor);atualizaCodigo(p.valor)}
+  $("#modal").classList.add("abre");$("#modal").setAttribute("aria-hidden","false");
+}
+$("#m-input").addEventListener("input",e=>{
+  const v=parseFloat(e.target.value.replace(/\./g,"").replace(",","."));
+  atualizaCodigo(v>0?v:null);
+});
+function fecharModal(){$("#modal").classList.remove("abre");$("#modal").setAttribute("aria-hidden","true")}
+$("#m-fechar").addEventListener("click",fecharModal);
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")fecharModal()});
+$("#m-copiar").addEventListener("click",()=>{
+  if(pixPendente){toast("Chave Pix ainda não configurada");return}
+  copiar($("#m-codigo").value);
+});
+
+/* ---------- pétalas caindo ---------- */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const hero=$(".hero");
+  for(let i=0;i<14;i++){
+    const p=document.createElement("span");p.className="petala";
+    p.style.left=(Math.random()*100)+"%";
+    p.style.animationDuration=(9+Math.random()*9)+"s";
+    p.style.animationDelay=(-Math.random()*18)+"s";
+    const s=0.6+Math.random()*0.8;p.style.width=12*s+"px";p.style.height=16*s+"px";
+    if(i%4===0)p.style.background="linear-gradient(135deg,#f6dccb,#c47a5a)";
+    hero.appendChild(p);
+  }
+}
+
+/* ---------- revelar ao rolar ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visivel");io.unobserve(e.target)}}),{threshold:.15});
+$$(".revela").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
