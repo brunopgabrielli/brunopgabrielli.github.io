@@ -371,6 +371,7 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
         <p class="rot" style="font-size:2.6cqw">Chave Pix</p>
         <p class="chave" id="pix-chave">—</p>
         <button class="bt" id="copiar-chave">Copiar chave Pix</button>
+        <p id="avisar-wrap" style="display:none;margin-top:2.5cqw"><a href="#presentes" id="avisar-pix" style="font-family:var(--serif);font-style:italic;font-size:4.2cqw;color:var(--azul)">Já enviou um Pix? Avise aqui 💙</a></p>
         <p class="config-alerta" id="config-alerta">⚠️ Configure a chave Pix no código (CONFIG.pix) antes de enviar.</p>
       </div>
     </div>
@@ -612,6 +613,8 @@ $("#m-paguei").addEventListener("click",async()=>{
     erro.textContent="Não consegui registrar agora. Tente de novo em instantes — o seu Pix está garantido mesmo assim. 💙";
   }
 });
+if(CONFIG.planilha)$("#avisar-wrap").style.display="block";
+$("#avisar-pix").addEventListener("click",e=>{e.preventDefault();abrirModal(CONFIG.presentes.find(x=>x.id==="livre"))});
 carregaEstoque();
 window.addEventListener("hashchange",()=>{if(location.hash==="#presentes")carregaEstoque()});
 
