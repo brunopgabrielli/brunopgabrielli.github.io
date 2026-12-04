@@ -181,6 +181,14 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
 .item .qtd{font-size:2.8cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-top:.6cqw}
 .item .preco{font-family:var(--serif);font-size:5cqw;color:var(--azul);font-weight:600}
 .item .bt{padding:2.2cqw 3.4cqw;font-size:3.1cqw;flex:none}
+.item.esgotado{opacity:.55}
+.item.esgotado .bt{pointer-events:none;border-color:#9aa;color:#788;background:transparent}
+.item.esgotado .preco{text-decoration:line-through}
+.ja-paguei{display:none;border-top:1px dashed rgba(180,138,60,.5);margin-top:16px;padding-top:14px}
+.ja-paguei.ativo{display:block}
+.ja-paguei p{font-size:14px;color:var(--suave);margin-bottom:10px}
+.ja-paguei .bt{width:100%;justify-content:center;margin-top:10px}
+.ok-msg{display:none;text-align:center;font-family:var(--serif);font-size:20px;color:var(--azul);padding:10px 0}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(30,40,50,.45)}
@@ -391,6 +399,14 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
       <button class="bt cheio" id="m-copiar">Copiar código</button>
       <button class="bt" id="m-fechar">Fechar</button>
     </div>
+    <div class="ja-paguei" id="ja-paguei">
+      <p>Depois de pagar, avise a gente aqui para o voucher ser descontado da lista:</p>
+      <label class="campo" for="m-nome">Seu nome</label>
+      <input type="text" id="m-nome" autocomplete="name">
+      <p class="erro" id="m-erro" style="margin:8px 0 0"></p>
+      <button class="bt cheio" id="m-paguei">Já fiz o Pix ✓</button>
+    </div>
+    <p class="ok-msg" id="m-ok">Muito obrigado! 💙<br><small style="font-size:14px;color:var(--suave)">Seu presente foi registrado.</small></p>
   </div>
 </div>
 
@@ -403,6 +419,9 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
 const CONFIG = {
   // WhatsApp que recebe as confirmações (DDI+DDD+número, só dígitos). Ex.: "5531999998888"
   whatsapp: "5531996771994",
+
+  // URL do App da Web da planilha Google (termina em /exec). Vazio = contador desligado.
+  planilha: "",
 
   prazoRSVP: "2026-12-11T23:59:59-03:00",
 
@@ -431,15 +450,15 @@ const CONFIG = {
   },
 
   presentes: [
-    { emoji:"🗣️", nome:"Dar 01 palpite na vida do casal",                    vouchers:3,  valor:250 },
-    { emoji:"🏠", nome:"Visita mensal do casal à sua casa",                  vouchers:4,  valor:100 },
-    { emoji:"💈", nome:"Raspar o cabelo do noivo",                           vouchers:1,  valor:400 },
-    { emoji:"📺", nome:"Escolher a próxima série que o casal vai maratonar", vouchers:5,  valor:80  },
-    { emoji:"☝️", nome:"Direito a um “eu avisei” sem réplica",               vouchers:2,  valor:120 },
-    { emoji:"💼", nome:"Um jantar inteiro sem o noivo falar de trabalho",    vouchers:1,  valor:300 },
-    { emoji:"🍖", nome:"Lugar VIP no próximo churrasco do casal",            vouchers:10, valor:150 },
-    { emoji:"🌊", nome:"Cota de lua de mel (um jantar a dois)",              vouchers:6,  valor:200 },
-    { emoji:"💙", nome:"Valor livre — do jeitinho que o coração mandar",    vouchers:null, valor:null }
+    { id:"palpite",    emoji:"🗣️", nome:"Dar 01 palpite na vida do casal",                    vouchers:3,  valor:250 },
+    { id:"visita",     emoji:"🏠", nome:"Visita mensal do casal à sua casa",                  vouchers:4,  valor:100 },
+    { id:"cabelo",     emoji:"💈", nome:"Raspar o cabelo do noivo",                           vouchers:1,  valor:400 },
+    { id:"serie",      emoji:"📺", nome:"Escolher a próxima série que o casal vai maratonar", vouchers:5,  valor:80  },
+    { id:"eu-avisei",  emoji:"☝️", nome:"Direito a um “eu avisei” sem réplica",               vouchers:2,  valor:120 },
+    { id:"jantar",     emoji:"💼", nome:"Um jantar inteiro sem o noivo falar de trabalho",    vouchers:1,  valor:300 },
+    { id:"churrasco",  emoji:"🍖", nome:"Lugar VIP no próximo churrasco do casal",            vouchers:10, valor:150 },
+    { id:"lua-de-mel", emoji:"🌊", nome:"Cota de lua de mel (um jantar a dois)",              vouchers:6,  valor:200 },
+    { id:"livre",      emoji:"💙", nome:"Valor livre — do jeitinho que o coração mandar",    vouchers:null, valor:null }
   ]
 };
 
@@ -512,6 +531,7 @@ $("#form-rsvp").addEventListener("submit",e=>{
   erro.textContent="";
   let msg=`Olá, Raquel e Bruno! 💙\n*Confirmação de presença*\n\nNome: ${nome}\nCasamento civil (15/12 · 14h30): *${civil}*\nBrunch (15/12 · 15h00): *${brunch}*`;
   if(recado) msg+=`\n\nRecado: ${recado}`;
+  if(CONFIG.planilha) envia({acao:"rsvp",nome,civil,brunch,recado}).catch(()=>{});
   window.open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`,"_blank");
 });
 
@@ -530,20 +550,46 @@ const pixPendente=!CONFIG.pix.chave||CONFIG.pix.chave==="SUA-CHAVE-PIX";
 $("#pix-chave").textContent=CONFIG.pix.chave;
 if(pixPendente)$("#config-alerta").style.display="block";
 $("#copiar-chave").addEventListener("click",()=>copiar(CONFIG.pix.chave));
+const itens={};
 CONFIG.presentes.forEach(p=>{
   const el=document.createElement("div");el.className="item";
   el.innerHTML=`<div class="emoji">${p.emoji}</div><div class="info2"><h4></h4>
-    <p class="qtd">${p.vouchers?String(p.vouchers).padStart(2,"0")+(p.vouchers>1?" vouchers":" voucher"):"Valor à sua escolha"}</p>
-    ${p.valor?`<p class="preco">${brl(p.valor)}</p>`:""}</div><button class="bt">Presentear</button>`;
+    <p class="qtd"></p>${p.valor?`<p class="preco">${brl(p.valor)}</p>`:""}</div><button class="bt">Presentear</button>`;
   el.querySelector("h4").textContent=p.nome;
   el.querySelector("button").addEventListener("click",()=>abrirModal(p));
   $("#lista").appendChild(el);
+  itens[p.id]={p,el};
+  mostraQtd(p.id,p.vouchers,p.vouchers);
 });
-function atualizaCodigo(v){$("#m-codigo").value=brcode(v)}
+function mostraQtd(id,restantes,total){
+  const it=itens[id];if(!it)return;
+  const q=it.el.querySelector(".qtd");
+  if(!total){q.textContent="Valor à sua escolha";return}
+  const pad=n=>String(n).padStart(2,"0");
+  const esg=restantes<=0;
+  it.el.classList.toggle("esgotado",esg);
+  it.el.querySelector(".bt").textContent=esg?"Esgotado":"Presentear";
+  q.textContent=esg?"Esgotado 🎉":(CONFIG.planilha?`${pad(restantes)} de ${pad(total)} disponíveis`:`${pad(total)} ${total>1?"vouchers":"voucher"}`);
+}
+function aplicaEstoque(est){for(const id in est)mostraQtd(id,est[id].restantes,est[id].total)}
+async function carregaEstoque(){
+  if(!CONFIG.planilha)return;
+  try{const r=await fetch(CONFIG.planilha+"?t="+Date.now());const j=await r.json();if(j.ok)aplicaEstoque(j.estoque)}catch(e){}
+}
+async function envia(dados){
+  const r=await fetch(CONFIG.planilha,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(dados)});
+  return r.json();
+}
+let atual=null;
+function atualizaCodigo(v){$("#m-codigo").value=brcode(v);atual&&(atual.valorEscolhido=v)}
 function abrirModal(p){
+  atual={p,valorEscolhido:p.valor};
   $("#m-titulo").textContent=p.nome;const livre=!p.valor;
   $("#m-livre").style.display=livre?"block":"none";$("#m-valor").style.display=livre?"none":"block";
   if(livre){$("#m-input").value="";atualizaCodigo(null)}else{$("#m-valor").textContent=brl(p.valor);atualizaCodigo(p.valor)}
+  $("#ja-paguei").classList.toggle("ativo",!!CONFIG.planilha);
+  $("#m-ok").style.display="none";$("#m-erro").textContent="";
+  const bp=$("#m-paguei");bp.disabled=false;bp.textContent="Já fiz o Pix ✓";
   $("#modal").classList.add("abre");$("#modal").setAttribute("aria-hidden","false");
 }
 $("#m-input").addEventListener("input",e=>{const v=parseFloat(e.target.value.replace(/\./g,"").replace(",","."));atualizaCodigo(v>0?v:null)});
@@ -551,6 +597,23 @@ function fecharModal(){$("#modal").classList.remove("abre");$("#modal").setAttri
 $("#m-fechar").addEventListener("click",fecharModal);
 $("#modal").addEventListener("click",e=>{if(e.target.id==="modal")fecharModal()});
 $("#m-copiar").addEventListener("click",()=>{if(pixPendente){toast("Chave Pix ainda não configurada");return}copiar($("#m-codigo").value)});
+$("#m-paguei").addEventListener("click",async()=>{
+  const nome=$("#m-nome").value.trim(),erro=$("#m-erro"),bp=$("#m-paguei");
+  if(!nome){erro.textContent="Escreva seu nome, por favor.";$("#m-nome").focus();return}
+  if(!atual.p.valor&&!atual.valorEscolhido){erro.textContent="Informe o valor que você enviou.";return}
+  erro.textContent="";bp.disabled=true;bp.textContent="Registrando…";
+  try{
+    const j=await envia({acao:"pagamento",id:atual.p.id,voucher:atual.p.nome,nome,valor:atual.valorEscolhido||0});
+    if(!j.ok)throw new Error(j.erro);
+    if(j.estoque)aplicaEstoque(j.estoque);
+    $("#ja-paguei").classList.remove("ativo");$("#m-ok").style.display="block";
+  }catch(e){
+    bp.disabled=false;bp.textContent="Já fiz o Pix ✓";
+    erro.textContent="Não consegui registrar agora. Tente de novo em instantes — o seu Pix está garantido mesmo assim. 💙";
+  }
+});
+carregaEstoque();
+window.addEventListener("hashchange",()=>{if(location.hash==="#presentes")carregaEstoque()});
 
 /* pétalas no topo */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
