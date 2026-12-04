@@ -62,8 +62,9 @@ button{font:inherit;cursor:pointer}
 @keyframes cai{0%{transform:translate(0,-20px) rotate(0)}100%{transform:translate(70px,110cqw) rotate(500deg);opacity:0}}
 
 /* frase + contagem */
-.oval .cx{top:31%;bottom:36%;left:17%;right:17%;gap:4cqw}
-.oval .frase{font-family:var(--serif);font-style:italic;font-size:5.4cqw;line-height:1.35;color:var(--tinta)}
+.oval .cx{top:29%;bottom:33%;left:17%;right:17%;gap:4cqw}
+.oval .frase{font-family:var(--serif);font-style:italic;font-size:4.7cqw;line-height:1.35;color:var(--tinta)}
+.oval .frase .ref{display:block;font-style:normal;font-size:3cqw;letter-spacing:.25em;text-transform:uppercase;color:var(--ouro);margin-top:2cqw}
 .contagem{display:flex;gap:2.2cqw}
 .contagem div{width:13.5cqw;padding:2.2cqw 0;background:rgba(251,246,236,.75);border:1px solid rgba(180,138,60,.45);border-radius:2.5cqw}
 .contagem b{display:block;font-family:var(--serif);font-weight:500;font-size:7.4cqw;color:var(--azul);line-height:1}
@@ -238,8 +239,7 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
 
   <section class="tela r23 oval" id="frase" style="--img:url(img/oval-lirios.webp)">
     <div class="cx claro revela">
-      <!-- ✏️ Troque a frase pela de vocês -->
-      <p class="frase" id="frase-txt">“De tudo o que vivemos até aqui, escolhemos seguir juntos.”</p>
+      <p class="frase" id="frase-txt">“Deus fez belo o nosso encontro e, no seu tempo perfeito, nos concede a bênção de caminharmos juntos por toda a vida.”<span class="ref">Eclesiastes 3:11</span></p>
       <p class="rot" style="font-size:2.7cqw">Contagem regressiva</p>
       <div class="contagem" aria-live="polite">
         <div><b id="cd-d">--</b><small>dias</small></div>
@@ -276,7 +276,7 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
       <h3>Brunch</h3>
       <div class="sep"></div>
       <p class="quando">Terça-feira, 15 de dezembro</p>
-      <p class="hora" data-hora="brunch">Logo após a cerimônia</p>
+      <p class="hora" data-hora="brunch">15h00 às 16h30</p>
       <p class="lugar">Bosque Espaço Eventos</p>
       <p class="end">Av. Guarapari, 185 · Santa Amélia<br>Belo Horizonte – MG</p>
       <div class="botoes">
@@ -316,7 +316,7 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
         </div>
       </div>
       <div class="grupo">
-        <p class="pergunta">Brunch<small>15/12 · Bosque Espaço Eventos</small></p>
+        <p class="pergunta">Brunch<small>15/12 · 15h00 · Bosque Espaço Eventos</small></p>
         <div class="pilulas">
           <label><input type="radio" name="brunch" value="Vou"><span>Vou 🥐</span></label>
           <label><input type="radio" name="brunch" value="Não vou"><span>Não poderei</span></label>
@@ -402,7 +402,7 @@ form .bt.cheio{width:100%;justify-content:center;padding:4cqw;font-size:4cqw}
    ===================================================================== */
 const CONFIG = {
   // WhatsApp que recebe as confirmações (DDI+DDD+número, só dígitos). Ex.: "5531999998888"
-  whatsapp: "",
+  whatsapp: "5531996771994",
 
   prazoRSVP: "2026-12-11T23:59:59-03:00",
 
@@ -410,23 +410,22 @@ const CONFIG = {
     civil: {
       titulo: "Casamento Civil · Raquel & Bruno",
       inicio: "2026-12-15T14:30:00-03:00",
-      fim:    "2026-12-15T15:30:00-03:00",
+      fim:    "2026-12-15T15:00:00-03:00",
       local:  "Cartório de Notas e Registro Civil Venda Nova, Av. Vilarinho, 2851 - Venda Nova, Belo Horizonte - MG, 31615-250",
       detalhes: "Casamento civil de Raquel & Bruno. Traje: esporte fino / social."
     },
     brunch: {
       titulo: "Brunch · Raquel & Bruno",
-      // ⚠️ Horário provisório — ajuste e preencha horaTexto (ex.: "16h00") para mostrar no convite
-      inicio: "2026-12-15T16:00:00-03:00",
-      fim:    "2026-12-15T20:00:00-03:00",
-      horaTexto: "",
+      inicio: "2026-12-15T15:00:00-03:00",
+      fim:    "2026-12-15T16:30:00-03:00",
+      horaTexto: "15h00 às 16h30",
       local:  "Bosque Espaço Eventos, Av. Guarapari, 185 - Santa Amélia, Belo Horizonte - MG",
       detalhes: "Recepção (brunch) do casamento de Raquel & Bruno. Traje: esporte fino / social."
     }
   },
 
   pix: {
-    chave:  "SUA-CHAVE-PIX",
+    chave:  "03563958-ab7e-4110-8803-f2679bf01b5d",
     nome:   "RAQUEL E BRUNO",
     cidade: "BELO HORIZONTE"
   },
@@ -511,7 +510,7 @@ $("#form-rsvp").addEventListener("submit",e=>{
   if(!nome){erro.textContent="Por favor, escreva seu nome.";f.nome.focus();return}
   if(!civil||!brunch){erro.textContent="Responda para o civil e para o brunch, por favor.";return}
   erro.textContent="";
-  let msg=`Olá, Raquel e Bruno! 💙\n*Confirmação de presença*\n\nNome: ${nome}\nCasamento civil (15/12 · 14h30): *${civil}*\nBrunch (15/12): *${brunch}*`;
+  let msg=`Olá, Raquel e Bruno! 💙\n*Confirmação de presença*\n\nNome: ${nome}\nCasamento civil (15/12 · 14h30): *${civil}*\nBrunch (15/12 · 15h00): *${brunch}*`;
   if(recado) msg+=`\n\nRecado: ${recado}`;
   window.open(`https://wa.me/${CONFIG.whatsapp.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`,"_blank");
 });
@@ -527,7 +526,7 @@ function brcode(valor){
     +emv("62",emv("05","***"))+"6304";
   return s+crc16(s);
 }
-const pixPendente=CONFIG.pix.chave==="SUA-CHAVE-PIX";
+const pixPendente=!CONFIG.pix.chave||CONFIG.pix.chave==="SUA-CHAVE-PIX";
 $("#pix-chave").textContent=CONFIG.pix.chave;
 if(pixPendente)$("#config-alerta").style.display="block";
 $("#copiar-chave").addEventListener("click",()=>copiar(CONFIG.pix.chave));
